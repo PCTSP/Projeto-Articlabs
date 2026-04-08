@@ -1,27 +1,40 @@
-# Projeto Ian
+# Sistema Financeiro
 
-Sistema financeiro desktop em Python com PySide6 para controle financeiro empresarial e pessoal, com separacao rigorosa entre contextos e integracoes rastreaveis.
+Sistema financeiro desktop em Python com PySide6 para controle financeiro empresarial e pessoal, com separação rigorosa entre contextos, integrações rastreáveis e interface voltada para uso operacional diário.
 
-## Status atual
+## Visão geral
 
-Implementadas as etapas iniciais:
+O projeto foi pensado para pequena empresa e para o controle pessoal do dono, sem misturar os dois domínios.
 
-- planejamento do produto
-- arquitetura e navegacao
-- modelagem inicial com SQLite + SQLAlchemy
-- bootstrap da aplicacao
-- login local
-- janela principal com sidebar e dashboard inicial
-- CRUD de contas bancarias, categorias e lancamentos
-- contas a pagar e contas a receber
-- transferencias, pro-labore e distribuicao de lucros
-- auditoria e relatorios
-- usuarios e configuracoes locais
+O sistema já entrega no MVP:
 
-## Execucao
+- autenticação local
+- dashboard analítico
+- contas bancárias
+- categorias
+- lançamentos
+- contas a pagar
+- contas a receber
+- transferências
+- pró-labore
+- distribuição de lucros
+- relatórios
+- auditoria
+- usuários
+- configurações
+
+## Stack
+
+- Python 3.12+
+- PySide6
+- SQLite
+- SQLAlchemy
+- QSS para tema global
+
+## Execução
 
 1. Crie um ambiente virtual com Python 3.12+
-2. Instale as dependencias:
+2. Instale as dependências:
 
 ```bash
 pip install -e .
@@ -33,19 +46,23 @@ pip install -e .
 python main.py
 ```
 
-Ou, no PowerShell:
+Ou no PowerShell:
 
 ```powershell
 ./run.ps1
 ```
 
-Para ajustes rapidos de interface e comportamento durante o desenvolvimento, prefira:
+## Desenvolvimento rápido
+
+Durante ajustes de interface, comportamento e layout, prefira rodar a versão de desenvolvimento em vez de rebuildar o `.exe`.
+
+Abrir o app em modo dev:
 
 ```powershell
 ./dev.ps1
 ```
 
-E, para fechar a instancia Python atual e reabrir o app rapidamente sem rebuildar o `.exe`:
+Reiniciar rapidamente após mudanças:
 
 ```powershell
 ./quick-reload.ps1
@@ -53,54 +70,51 @@ E, para fechar a instancia Python atual e reabrir o app rapidamente sem rebuilda
 
 ## Credenciais iniciais
 
-- usuario: `admin`
+- usuário: `admin`
 - senha: `admin123`
 
-## Recursos do MVP
+## Regras centrais do domínio
 
-- Separacao entre contexto `EMPRESA` e `PESSOAL`
-- Integracoes controladas apenas por transferencia rastreavel, pro-labore, aporte, retirada e distribuicao de lucros
-- Dashboard com indicadores, vencimentos proximos e movimentacoes recentes
-- Auditoria de logins e eventos criticos
-- Relatorios consolidados por contexto
-- Persistencia local em SQLite
-- Base64 centralizado em campos textuais sensiveis ou configuraveis
+- separação entre contexto `EMPRESA` e `PESSOAL`
+- integrações controladas apenas por transferência rastreável, pró-labore, aporte, retirada e distribuição de lucros
+- auditoria de eventos críticos
+- persistência local com SQLite
+- uso centralizado de base64 apenas em campos textuais definidos
 
-## Estrutura tecnica
+## Estrutura do projeto
 
-- `app/core`: bootstrap, roteamento e contexto da aplicacao
-- `app/database`: SQLite, sessao e seed
+- `app/core`: bootstrap, roteamento e contexto da aplicação
+- `app/database`: SQLite, sessão e seed
 - `app/models`: entidades ORM
-- `app/repositories`: consultas e persistencia
-- `app/services`: regras de negocio
+- `app/repositories`: consultas e persistência
+- `app/services`: regras de negócio
 - `app/ui`: views, dialogs, widgets e tema QSS
-- `app/utils`: formatacao e codificacao base64
-
-## Observacoes de armazenamento
-
-- Base64 e usado apenas em campos textuais definidos na modelagem
-- IDs, datas e valores monetarios nao usam base64
-- valores financeiros usam `Numeric(14, 2)` para calculo consistente
+- `app/utils`: formatação e codificação base64
+- `docs`: planejamento, arquitetura e modelagem
 
 ## Build desktop
 
-Para gerar um executavel Windows com PyInstaller:
+Para gerar o executável Windows com PyInstaller:
 
-1. Instale as dependencias de build:
+1. Instale as dependências de build:
 
 ```bash
 pip install -e ".[build]"
 ```
 
-2. Execute o script:
+2. Execute:
 
 ```powershell
 ./build.ps1
 ```
 
-3. O resultado sera gerado em `dist/ProjetoIan/`
+3. O resultado será gerado em:
 
-Arquivos relacionados ao build:
+```text
+dist/ProjetoIan/
+```
+
+Arquivos relacionados:
 
 - `ProjetoIan.spec`
 - `build.ps1`
@@ -111,6 +125,16 @@ Arquivos relacionados ao build:
 
 ## Entrega
 
-Guia rapido de uso da versao empacotada:
+Guia rápido da versão empacotada:
 
 - `docs/entrega-desktop.md`
+
+## Fluxo Git
+
+Para salvar novas mudanças no GitHub:
+
+```powershell
+git add .
+git commit -m "Descreva a mudança"
+git push
+```
